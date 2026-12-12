@@ -28,9 +28,12 @@ somewhere else, for example when simulating locally:
 OUTPUT_PATH=/tmp/entry.txt python3 main.py
 ```
 
-The program checks its own tip against the bounty gate (1-160
-characters, at most 25 words, one sentence) before writing, so a
-bad edit fails loudly instead of submitting an invalid entry.
+The program checks its own tip against the bounty gate before
+writing — 1-160 characters and UTF-8 bytes, at most 25 words, one
+declarative sentence on a single line — so a bad edit fails loudly
+instead of submitting an invalid entry. It writes raw UTF-8 bytes
+with no trailing newline, so the entry file is byte-identical on
+every run: 98 characters, 16 words.
 
 ## License
 
